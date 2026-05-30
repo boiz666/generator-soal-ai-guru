@@ -1,0 +1,39 @@
+// backend/prisma/schema.prisma
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String
+  nama      String
+  sekolah   String?
+  createdAt DateTime @default(now())
+  soals     Soal[]
+}
+
+model Soal {
+  id               String   @id @default(cuid())
+  userId           String
+  user             User     @relation(fields: [userId], references: [id])
+  judulSoal        String
+  mataPelajaran    String
+  kelas            String
+  semester         String
+  kurikulum        String
+  materi           String
+  tingkatKesulitan String
+  levelKognitif    String   // JSON string
+  formatSoal       Json     
+  hasilSoal        Json     
+  kisiKisi         Json     
+  kunciJawaban     Json     
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+}
